@@ -1,0 +1,9 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Bleibt nur lokal
+archiv/
+notizen.txt
+*.log
