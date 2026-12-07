@@ -19,7 +19,7 @@ Fenster, stoppt alles von selbst und alle gehaltenen Tasten werden losgelassen.
 
     def right_click_spam():
         \"\"\"Rechtsklick-Spam\"\"\"            <- dieser Text erscheint beim Start in der Liste
-        tap("MOUSE_RIGHT", hold=0.02, pause=0.03)
+        tap("MOUSE_RIGHT", hold=0.001, pause=0.001)
 
   Befehle, die du in einer Funktion benutzen kannst:
 
@@ -35,8 +35,8 @@ Fenster, stoppt alles von selbst und alle gehaltenen Tasten werden losgelassen.
 
   Wie schnell?  Minecraft rechnet 20 Mal pro Sekunde, also alle 50 ms.
                 - Klicks (MOUSE_LEFT/RIGHT) zählt Minecraft einzeln, die gehen
-                  nicht verloren. Mehr als ~20 pro Sekunde bringt aber nichts
-                  und fällt auf Servern sofort dem Anti-Cheat auf.
+                  nicht verloren - auch mehrere Klicks im selben Tick zählen.
+                  Darum ist hold=0.001, pause=0.001 ingame spürbar schneller.
                 - Gehaltene Tasten (z. B. LSHIFT zum Schleichen) schaut Minecraft
                   nur einmal pro Tick an. hold und pause dafür mindestens 0.06.
 
@@ -88,7 +88,7 @@ from virtualkeyboard import tap, wait, register_toggle, register_hold  # noqa: F
 
 def right_click_spam():
     """Rechtsklick-Spam"""
-    tap("MOUSE_RIGHT", hold=0.02, pause=0.03)   # 20 Klicks pro Sekunde
+    tap("MOUSE_RIGHT", hold=0.001, pause=0.001)  # so schnell wie möglich
 
 
 def sneak_spam():

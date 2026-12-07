@@ -372,7 +372,7 @@ def register_hold(key: str, action, needs=(), keep_pressed=()):
 # 4. HAUPTSCHLEIFE
 # ============================================================
 
-_MIN_LOOP = 0.01   # ein Durchlauf dauert mindestens so lange (schont die CPU,
+_MIN_LOOP = 0.001  # ein Durchlauf dauert mindestens so lange (schont die CPU,
                    # falls eine Funktion gar keine Pause enthält)
 _threads = []
 

@@ -1,93 +1,107 @@
-# ⛏️ SkyGrind – Minecraft-Makros für Skyblock & Modpacks
+# ⛏️ SkyGrind – Minecraft macros for Skyblock & modpacks
 
-Schluss mit tausend Klicks für ein paar Pebbles. SkyGrind übernimmt das
-stumpfe Grinden in Minecraft (Java Edition) unter Linux mit KDE Plasma:
-Rechtsklick-Spam, Sneak-Spam, Angriff im Takt und alles, was du dir selbst baust.
-Jedes Makro liegt auf einer Taste: entweder **an/aus** (Toggle) oder **solange
-gedrückt** (Hold).
+🇬🇧 **English** · 🇩🇪 [Deutsch](README.de.md)
 
-- Die Makros laufen **nur, solange Minecraft im Vordergrund ist**. Beim
-  Fensterwechsel stoppt alles von selbst, und alle gehaltenen Tasten werden losgelassen.
-- Ein Symbol in der Taskleiste zeigt den Status und alle Belegungen.
-- Eigene Makros schreibst du in wenigen Zeilen in [`minecraft.py`](minecraft.py).
-- Funktioniert mit jedem Modpack und jedem Mod-Loader (Vanilla, Fabric, Forge,
-  NeoForge), denn SkyGrind drückt nur Tasten wie du – es ist keine Mod.
+No more clicking a thousand times for a handful of pebbles. SkyGrind takes over
+the boring grind in Minecraft (Java Edition) on Linux with KDE Plasma:
+right-click spam, sneak spam, timed attacks and anything else you build yourself.
+Every macro sits on a key: either **on/off** (toggle) or **while held** (hold).
 
-## Wofür?
+- Macros run **only while Minecraft is the focused window**. Switch windows and
+  everything stops on its own, and every held key is released.
+- A tray icon shows the current status and all key bindings.
+- You write your own macros in a few lines in [`minecraft.py`](minecraft.py).
+- Works with any modpack and any mod loader (Vanilla, Fabric, Forge, NeoForge),
+  because SkyGrind only presses keys like you do – it is not a mod.
 
-| Einsatz                          | Beispiel                                                        | Makro                     |
-|----------------------------------|-----------------------------------------------------------------|---------------------------|
-| **Pebbles sammeln**              | Skyblock-Start in **ATM10: To The Sky**                         | Rechtsklick-Spam          |
-| **Sieben**                       | Siebe im Ex-Nihilo-Stil in Skyblock-Packs                       | Rechtsklick-Spam          |
-| **Bäume & Pflanzen wachsen lassen** | Packs und Mods, bei denen Schleichen („Twerken“) das Wachstum beschleunigt | Sneak-Spam             |
-| **AFK-Mobfarm**                  | Schlag mit vollem Schwert-Cooldown, geduckt, damit du nicht runterfällst | Angriff alle 2 s + LSHIFT |
-| **Dauer-Benutzen**               | Items platzieren, Maschinen per Hand befüllen, Knochenmehl      | Rechtsklick-Spam (+ LSHIFT) |
+## What for?
 
-Typische Packs: **ATM10: To The Sky**, andere Skyblock- und Stoneblock-Packs,
-SkyFactory-artige Packs – und natürlich Vanilla-Farmen.
+| Use                              | Example                                                          | Macro                      |
+|----------------------------------|------------------------------------------------------------------|----------------------------|
+| **Collecting pebbles**           | Skyblock start in **ATM10: To The Sky**                          | Right-click spam           |
+| **Sieving**                      | Ex Nihilo-style sieves in Skyblock packs                         | Right-click spam           |
+| **Growing trees & crops**        | Packs and mods where sneaking ("twerking") speeds up growth      | Sneak spam                 |
+| **AFK mob farm**                 | Hit with full sword cooldown, sneaking so you don't fall off     | Attack every 2 s + LSHIFT  |
+| **Continuous use**               | Placing items, filling machines by hand, bone meal               | Right-click spam (+ LSHIFT) |
 
-## Voraussetzungen
+Typical packs: **ATM10: To The Sky**, other Skyblock and Stoneblock packs,
+SkyFactory-style packs – and of course vanilla farms.
 
-- Linux mit **KDE Plasma 6** (KWin meldet, welches Fenster vorne ist; Wayland und X11)
-- Arch / CachyOS (das Setup-Script benutzt `pacman`)
+## Requirements
+
+- Linux with **KDE Plasma 6** (KWin reports which window is focused; Wayland and X11)
+- Arch / CachyOS (the setup script uses `pacman`)
 - Python 3
 
-## Einrichten
+## Setup
 
 ```bash
 ./SETUP.sh
 ```
 
-Das installiert die Pakete, legt die virtuelle Umgebung `.venv` an und nimmt
-dich in die Gruppe `input` auf. Danach **einmal neu starten**.
+This installs the packages, creates the virtual environment `.venv` and adds
+your user to the `input` group. **Reboot once** afterwards.
 
-## Starten
+## Start
 
 ```bash
 ./start_macro.sh
 ```
 
-Läuft schon eine Instanz, passiert nichts. Ausgaben und Fehler stehen in
-`/tmp/macros.log`. Beenden über das Tray-Icon → *Beenden*.
+If an instance is already running, nothing happens. Output and errors go to
+`/tmp/macros.log`. Quit via the tray icon → *Beenden* (quit).
 
-Automatisch beim Login: *Systemeinstellungen → Autostart → Hinzufügen →
-Login-Skript hinzufügen* und `start_macro.sh` auswählen.
+Start automatically on login: *System Settings → Autostart → Add →
+Add Login Script* and pick `start_macro.sh`.
 
-## Standard-Belegung
+## Default bindings
 
-| Taste            | Makro                                     | Art              |
-|------------------|-------------------------------------------|------------------|
-| F8               | Rechtsklick-Spam                          | an/aus           |
-| F7               | Rechtsklick-Spam, hält dabei LSHIFT       | an/aus           |
-| F6               | Angriff alle 2 Sekunden, hält dabei LSHIFT| an/aus           |
-| MOUSE5           | Sneak-Spam                                | gedrückt halten  |
-| LSHIFT + MOUSE5  | Rechtsklick-Spam                          | gedrückt halten  |
+| Key              | Macro                                     | Type          |
+|------------------|-------------------------------------------|---------------|
+| F8               | Right-click spam                          | on/off        |
+| F7               | Right-click spam while holding LSHIFT     | on/off        |
+| F6               | Attack every 2 seconds, holding LSHIFT    | on/off        |
+| MOUSE5           | Sneak spam                                | hold          |
+| LSHIFT + MOUSE5  | Right-click spam                          | hold          |
 
-Ändern oder neue Makros anlegen: siehe Anleitung oben in [`minecraft.py`](minecraft.py).
-Nach jeder Änderung das Programm neu starten.
+To change them or add new macros, see the guide at the top of
+[`minecraft.py`](minecraft.py) (written in German, but the examples speak for
+themselves). Restart the program after every change.
 
-**Tipp:** Das Programm liest Tasten nur mit, es fängt sie nicht ab – Minecraft
-bekommt jeden Auslöser trotzdem. Nimm deshalb Tasten, die Minecraft selbst nicht
-benutzt (F4, F6–F10, MOUSE4, MOUSE5). Beim Start wird gewarnt, wenn eine Taste
-schon von Minecraft belegt ist.
+### Writing a macro in 10 seconds
 
-## Gut zu wissen
+```python
+def right_click_spam():
+    """Right-click spam"""                          # shown in the tray menu
+    tap("MOUSE_RIGHT", hold=0.001, pause=0.001)     # one run, repeated automatically
 
-- **Server:** Auf den meisten Servern sind Makros verboten, und schnelles
-  Klicken erkennt der Anti-Cheat. Erst die Regeln lesen.
-- **Gruppe `input`:** Damit das Programm Tastatur und Maus lesen kann, ist dein
-  Benutzer in der Gruppe `input`. Das heißt aber auch: *jedes* Programm, das
-  unter deinem Benutzer läuft, könnte Tastatureingaben mitlesen. Wer das nicht
-  will, nimmt sich mit `sudo gpasswd -d $USER input` wieder heraus (dann gehen
-  die Makros nicht mehr).
+register_toggle("F8", right_click_spam)             # press = on, press again = off
+register_hold("MOUSE4", right_click_spam)           # runs while the key is held
+register_toggle("F7", right_click_spam, keep_pressed="LSHIFT")   # also holds shift
+register_hold("MOUSE5", right_click_spam, needs="LSHIFT")        # only with shift held
+```
 
-## Dateien
+**Tip:** SkyGrind only listens to your keys, it does not intercept them –
+Minecraft still receives every trigger key. So use keys Minecraft doesn't use
+itself (F4, F6–F10, MOUSE4, MOUSE5). You get a warning at startup if a trigger
+key is already used by Minecraft.
 
-| Datei                | Inhalt                                                  |
-|----------------------|---------------------------------------------------------|
-| `minecraft.py`       | deine Makros und Tastenbelegungen                        |
-| `virtualkeyboard.py` | die Technik: Tasten senden, Fenster erkennen, Hauptschleife |
-| `tray_runner.py`     | Tray-Icon und Programmstart                              |
-| `start_macro.sh`     | startet das Ganze (nur einmal gleichzeitig)              |
-| `SETUP.sh`           | einmalige Einrichtung                                    |
-| `icon.png`           | Symbol für die Taskleiste                                |
+## Good to know
+
+- **Servers:** Most servers forbid macros, and fast clicking is caught by
+  anti-cheat. Read the rules first.
+- **`input` group:** To read your keyboard and mouse, your user is in the
+  `input` group. That also means *any* program running as your user could read
+  keystrokes. If you don't want that, leave the group with
+  `sudo gpasswd -d $USER input` (the macros will stop working).
+
+## Files
+
+| File                 | Contents                                                   |
+|----------------------|------------------------------------------------------------|
+| `minecraft.py`       | your macros and key bindings                               |
+| `virtualkeyboard.py` | the engine: sending keys, window detection, main loop      |
+| `tray_runner.py`     | tray icon and program start                                |
+| `start_macro.sh`     | starts everything (only one instance at a time)            |
+| `SETUP.sh`           | one-time setup                                             |
+| `icon.png`           | tray icon                                                  |
